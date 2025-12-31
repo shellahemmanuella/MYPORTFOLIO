@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shellah Emmanuella | Portfolio</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384‑sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="global.css">
+  <style>
+    /* ----------------- Logo Animation ----------------- */
+    .navbar-brand img {
+      height: 70px;
+      transition: height 0.5s ease, box-shadow 0.3s ease;
+      transform-origin: center;
+      animation: logoPop 0.5s ease forwards,
+                 idlePulseGlow 3s ease-in-out 0.5s infinite;
+      cursor: pointer;
+    }
+    @keyframes logoPop {
+      0%   { transform: scale(0); opacity: 0; }
+      70%  { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes idlePulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(72,180,97,0); }
+      50%      { transform: scale(1.02); box-shadow: 0 0 8px rgba(72,180,97,0.2); }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .navbar-brand:hover img {
+        animation: bounceGlowSmooth 0.6s cubic-bezier(0.4,0,0.2,1) forwards;
+        animation-delay: 0.1s;
+      }
+    }
+    @keyframes bounceGlowSmooth {
+      0%   { transform: scale(1); box-shadow: 0 0 0 rgba(72,180,97,0); }
+      25%  { transform: scale(1.12); box-shadow: 0 0 8px rgba(72,180,97,0.4); }
+      50%  { transform: scale(1.15); box-shadow: 0 0 15px rgba(72,180,97,0.5); }
+      75%  { transform: scale(1.12); box-shadow: 0 0 10px rgba(72,180,97,0.4); }
+      100% { transform: scale(1.15); box-shadow: 0 0 0 rgba(72,180,97,0); }
+    }
+    @media (max-width: 992px) { .navbar-brand img { height: 60px; } }
+    @media (max-width: 576px) { .navbar-brand img { height: 50px; } }
+
+    /* ----------------- Hero Section Animation ----------------- */
+    .hero h1,
+    .hero p,
+    .hero .btn {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .hero h1.visible,
+    .hero p.visible,
+    .hero .btn.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ----------------- Why Choose Me Cards Animation ----------------- */
+    .card {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ----------------- Contact Section Animation ----------------- */
+    #contact h2,
+    #contact p,
+    #contact .btn {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    #contact h2.visible,
+    #contact p.visible,
+    #contact .btn.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ----------------- Smooth Scrolling ----------------- */
+    html { scroll-behavior: smooth; }
+
+    /* ----------------- See More Button Pulse ----------------- */
+    .see-more-btn {
+      position: relative;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* ----------------- Back-to-Top Arrow ----------------- */
+    #back-to-top {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      background: #48b461;
+      color: #fff;
+      font-size: 2rem;
+      padding: 0.5rem 0.8rem;
+      border-radius: 50%;
+      text-align: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 1000;
+    }
+    #back-to-top:hover { background: #3da653; }
+    #back-to-top.show { opacity: 1; visibility: visible; }
+
+    /* ----------------- Basic Layout ----------------- */
+    header.navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background-color: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+    .nav-links { list-style: none; display: flex; gap: 2rem; }
+    .nav-links a { text-decoration: none; color: #333; font-weight: 500; transition: color 0.3s ease; }
+    .nav-links a:hover { color: #48b461; }
+    section.hero { text-align: center; padding: 8rem 2rem 4rem; background: #f9f9f9; }
+    section.hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+    section.hero p { font-size: 1.2rem; margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+    section.hero .btn { text-decoration: none; background: #48b461; color: #fff; padding: 0.75rem 1.5rem; border-radius: 8px; transition: background 0.3s ease; }
+    section.hero .btn:hover { background: #3da653; }
+    #why-me { padding: 4rem 2rem; text-align: center; }
+    #why-me h2 { margin-bottom: 3rem; font-size: 2rem; }
+    .card-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
+    .card { background: #fff; padding: 2rem; border-radius: 12px; width: 250px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card:hover { transform: translateY(-10px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+    .card h3 { margin-bottom: 1rem; color: #48b461; }
+    #contact { padding: 4rem 2rem; text-align: center; background: #f9f9f9; }
+    #contact h2 { margin-bottom: 1rem; font-size: 2rem; }
+    #contact p { max-width: 700px; margin-left: auto; margin-right: auto; margin-bottom: 2rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a class="navbar-brand" href="aboutme.html">
+      <img src="Images/LOOOGO1.png" alt="Logo">
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#why-me" class="see-more-btn">See More</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>CREATING THE FUTURE OF THE WEB</h1>
+    <p>
+      I build modern, high-performance digital experiences that merge creativity, functionality, and innovation. 
+      Every project I deliver is optimized for speed, accessibility, and user engagement.
+    </p>
+    <a href="aboutme.html" class="btn">Explore Me</a>
+  </section>
+
+  <!-- Why Choose Me -->
+  <section id="why-me">
+    <h2>Why Choose Me?</h2>
+    <div class="card-container">
+      <div class="card">
+        <h3>Innovative Design</h3>
+        <p>I create clean, modern, and visually captivating layouts that focus on user experience and brand identity. Every design element has a purpose.</p>
+      </div>
+      <div class="card">
+        <h3>Efficient Coding</h3>
+        <p>I write scalable, maintainable, and optimized code using modern web standards. Websites load fast, are responsive, and run seamlessly.</p>
+      </div>
+      <div class="card">
+        <h3>Performance Focused</h3>
+        <p>I prioritize performance and accessibility, ensuring users get a smooth experience with minimal load times and intuitive navigation.</p>
+      </div>
+      <div class="card">
+        <h3>Proven Experience</h3>
+        <p>Hands-on experience in frontend and backend development, building websites and interactive apps that solve real-world problems.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA Section -->
+  <section id="contact">
+    <h2>Let’s Build Something Amazing</h2>
+    <p>
+      I’m always excited to collaborate, innovate, and bring ideas to life. 
+      Whether you need a sleek portfolio, a business website, or a custom web application, I can help make it happen.
+    </p>
+    <a href="contact.html" class="btn">Get In Touch</a>
+  </section>
+
+  <!-- Back to Top Arrow -->
+  <a href="#" id="back-to-top">&#8679;</a>
+
+  <!-- Animations & Scroll JS -->
+  <script>
+    // Hero Section
+    window.addEventListener('load', () => {
+      const heroHeading = document.querySelector('.hero h1');
+      const heroParagraph = document.querySelector('.hero p');
+      const heroButton = document.querySelector('.hero .btn');
+      setTimeout(() => heroHeading.classList.add('visible'), 200);
+      setTimeout(() => heroParagraph.classList.add('visible'), 500);
+      setTimeout(() => heroButton.classList.add('visible'), 800);
+    });
+
+    // Scroll-triggered Cards and Contact
+    const cards = document.querySelectorAll('.card');
+    const contactElements = document.querySelectorAll('#contact h2, #contact p, #contact .btn');
+    const backToTop = document.getElementById('back-to-top');
+
+    function revealOnScroll() {
+      const triggerBottom = window.innerHeight * 0.85;
+
+      cards.forEach((card, index) => {
+        const cardTop = card.getBoundingClientRect().top;
+        if(cardTop < triggerBottom){
+          setTimeout(() => card.classList.add('visible'), index * 150);
+        } else {
+          card.classList.remove('visible');
+        }
+      });
+
+      contactElements.forEach((el, index) => {
+        const elTop = el.getBoundingClientRect().top;
+        if(elTop < triggerBottom){
+          setTimeout(() => el.classList.add('visible'), index * 150);
+        } else {
+          el.classList.remove('visible');
+        }
+      });
+
+      // Back-to-top button
+      if(window.scrollY > 300){
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(!target) return;
+        e.preventDefault();
+        const yOffset = -80;
+        const y = target.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({top: y, behavior: 'smooth'});
+      });
+    });
+
+    // Back-to-top click arrow
+    backToTop.addEventListener('click', e => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
